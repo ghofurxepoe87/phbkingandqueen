@@ -705,21 +705,21 @@
     .spot {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 3.6%;
+      width: 3.5%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1.6px solid #d97706;
-      color: #0f172a;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1.5px solid rgba(250, 204, 21, 0.85);
+      color: transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: clamp(0.45rem, 1.1vw, 0.72rem);
+      font-size: clamp(0.45rem, 1.05vw, 0.7rem);
       line-height: 1;
       cursor: pointer;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
       transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
       user-select: none;
       -webkit-user-select: none;
@@ -728,28 +728,31 @@
 
     @media (max-width: 640px) {
       .spot {
-        width: 4.3%;
-        font-size: clamp(0.5rem, 2.2vw, 0.72rem);
+        width: 4.2%;
+        font-size: clamp(0.48rem, 2.1vw, 0.7rem);
       }
     }
 
     .spot:hover, .spot:active {
       transform: translate(-50%, -50%) scale(1.16);
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
       z-index: 10;
     }
 
     .spot .pax-tag {
       font-size: clamp(0.32rem, 0.62vw, 0.52rem);
-      font-weight: 700;
+      font-weight: 800;
       margin-top: 1px;
-      opacity: 0.95;
+      line-height: 1;
+      opacity: 0.98;
     }
 
     .spot.is-partial {
       background: var(--green-partial) !important;
       border-color: #065f46 !important;
       color: #ffffff !important;
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.75) !important;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8) !important;
       z-index: 4;
     }
 
@@ -757,13 +760,15 @@
       background: var(--red-full) !important;
       border-color: #991b1b !important;
       color: #ffffff !important;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.75) !important;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.8) !important;
       z-index: 5;
     }
 
     .spot.is-highlighted {
       animation: pulseHighlight 1s infinite alternate;
-      border: 2.5px solid #facc15 !important;
+      background: #facc15 !important;
+      color: #0f172a !important;
+      border: 2.5px solid #ffffff !important;
       z-index: 20 !important;
     }
 
@@ -1294,7 +1299,7 @@
             <div class="kpi-icon"><i class="fa-solid fa-user-clock"></i></div>
           </div>
           <div class="kpi-value" id="statPartialCount">0 Tables</div>
-          <div class="kpi-sub">Sharing Open • <strong id="statTablesBooked">0</strong>/<span id="statTotalTables">35</span> Active</div>
+          <div class="kpi-sub">Sharing Open • <strong id="statTablesBooked">0</strong>/<span id="statTotalTables">24</span> Active</div>
         </div>
 
         <div class="kpi-card red" onclick="scrollToDirectory()">
@@ -1321,7 +1326,7 @@
 
       <div class="floorplan-legend-bar">
         <div class="legend-items">
-          <div class="legend-item"><span class="dot-ind empty"></span> <span id="legendAvailText">Available: 35</span></div>
+          <div class="legend-item"><span class="dot-ind empty"></span> <span id="legendAvailText">Available: 24</span></div>
           <div class="legend-item"><span class="dot-ind partial"></span> <span id="legendPartialText">Partial &lt;10 Pax (Green): 0</span></div>
           <div class="legend-item"><span class="dot-ind full"></span> <span id="legendBookedText">Full ≥10 Pax (Red): 0</span></div>
         </div>
@@ -1791,7 +1796,7 @@
         <div class="exec-grid">
           <div class="exec-box">
             <span>Table Occupancy</span>
-            <strong id="execTablesOccupied" style="color:#035388;">0 / 35 (0%)</strong>
+            <strong id="execTablesOccupied" style="color:#035388;">0 / 24 (0%)</strong>
           </div>
           <div class="exec-box">
             <span>Total Guests (Pax)</span>
@@ -1932,46 +1937,34 @@
       "1128": "PLS (D)", "1129": "PLS (D)"
     };
 
-    // KOORDINAT DISESUAIKAN DENGAN 24 MEJA BUNDAR PADA DENAH PORTRAIT
+    // 24 NOMOR MEJA AKTIF SESUAI LAYOUT PORTRAIT TERBARU
     // (12 meja kiri: 6 baris x 2 kolom | 12 meja kanan: 6 baris x 2 kolom)
     const LOCKED_TABLE_CONFIGS = {
-      '8':   { top: 36.2, left: 28.0, type: 'Banquet Table', pax: 10 },
-      '6':   { top: 36.2, left: 39.8, type: 'Banquet Table', pax: 10 },
-      '2':   { top: 45.2, left: 28.0, type: 'Banquet Table', pax: 10 },
-      '10':  { top: 45.2, left: 39.8, type: 'Banquet Table', pax: 10 },
-      '12':  { top: 54.2, left: 28.0, type: 'Banquet Table', pax: 10 },
-      '16':  { top: 54.2, left: 39.8, type: 'Banquet Table', pax: 10 },
-      '1':   { top: 63.2, left: 28.0, type: 'VIP Stage Side', pax: 10 },
-      '7':   { top: 63.2, left: 39.8, type: 'Banquet Table', pax: 10 },
-      '3':   { top: 72.2, left: 28.0, type: 'VIP Stage Side', pax: 10 },
-      '9':   { top: 72.2, left: 39.8, type: 'Banquet Table', pax: 10 },
-      '5':   { top: 81.2, left: 28.0, type: 'VIP Stage Side', pax: 10 },
-      '11':  { top: 81.2, left: 39.8, type: 'Banquet Table', pax: 10 },
+      '3':  { top: 13.8, left: 17.0, type: 'Banquet Table', pax: 10 },
+      '1':  { top: 13.8, left: 29.8, type: 'VIP Stage Side', pax: 10 },
+      '5':  { top: 26.8, left: 17.0, type: 'VIP Stage Side', pax: 10 },
+      '7':  { top: 26.8, left: 29.8, type: 'Banquet Table', pax: 10 },
+      '11': { top: 42.6, left: 17.0, type: 'Banquet Table', pax: 10 },
+      '9':  { top: 42.6, left: 29.8, type: 'Banquet Table', pax: 10 },
+      '13': { top: 59.2, left: 17.0, type: 'VIP Center', pax: 10 },
+      '15': { top: 59.2, left: 29.8, type: 'Banquet Table', pax: 10 },
+      '19': { top: 72.2, left: 17.0, type: 'Banquet Table', pax: 10 },
+      '17': { top: 72.2, left: 29.8, type: 'VIP Center', pax: 10 },
+      '21': { top: 85.2, left: 17.0, type: 'Banquet Table', pax: 10 },
+      '23': { top: 85.2, left: 29.8, type: 'Banquet Table', pax: 10 },
 
-      '18':  { top: 36.2, left: 60.2, type: 'Banquet Table', pax: 10 },
-      '22':  { top: 36.2, left: 72.0, type: 'Banquet Table', pax: 10 },
-      '20':  { top: 45.2, left: 60.2, type: 'Banquet Table', pax: 10 },
-      '24':  { top: 45.2, left: 72.0, type: 'Banquet Table', pax: 10 },
-      '26':  { top: 54.2, left: 60.2, type: 'Banquet Table', pax: 10 },
-      '32A': { top: 54.2, left: 72.0, type: 'Banquet Table', pax: 10 },
-      '13':  { top: 63.2, left: 60.2, type: 'VIP Center', pax: 10 },
-      '17':  { top: 63.2, left: 72.0, type: 'VIP Center', pax: 10 },
-      '21':  { top: 72.2, left: 60.2, type: 'Banquet Table', pax: 10 },
-      '25':  { top: 72.2, left: 72.0, type: 'Banquet Table', pax: 10 },
-      '15':  { top: 81.2, left: 60.2, type: 'Banquet Table', pax: 10 },
-      '19':  { top: 81.2, left: 72.0, type: 'Banquet Table', pax: 10 },
-
-      '30A': { top: 36.2, left: 22.0, type: 'Banquet Table', pax: 10 },
-      '28':  { top: 45.2, left: 22.0, type: 'Banquet Table', pax: 10 },
-      '32B': { top: 54.2, left: 78.0, type: 'Banquet Table', pax: 10 },
-      '30B': { top: 63.2, left: 78.0, type: 'Banquet Table', pax: 10 },
-      '37':  { top: 72.2, left: 78.0, type: 'Banquet Table', pax: 10 },
-      '35':  { top: 81.2, left: 78.0, type: 'Banquet Table', pax: 10 },
-      '33':  { top: 36.2, left: 78.0, type: 'Banquet Table', pax: 10 },
-      '23':  { top: 45.2, left: 78.0, type: 'Banquet Table', pax: 10 },
-      '27':  { top: 63.2, left: 22.0, type: 'Banquet Table', pax: 10 },
-      '29':  { top: 72.2, left: 22.0, type: 'Banquet Table', pax: 10 },
-      '31':  { top: 81.2, left: 22.0, type: 'Banquet Table', pax: 10 }
+      '2':  { top: 13.8, left: 56.5, type: 'Banquet Table', pax: 10 },
+      '6':  { top: 13.8, left: 69.5, type: 'Banquet Table', pax: 10 },
+      '10': { top: 26.8, left: 56.5, type: 'Banquet Table', pax: 10 },
+      '8':  { top: 26.8, left: 69.5, type: 'Banquet Table', pax: 10 },
+      '12': { top: 42.6, left: 56.5, type: 'Banquet Table', pax: 10 },
+      '16': { top: 42.6, left: 69.5, type: 'Banquet Table', pax: 10 },
+      '20': { top: 59.2, left: 56.5, type: 'Banquet Table', pax: 10 },
+      '18': { top: 59.2, left: 69.5, type: 'Banquet Table', pax: 10 },
+      '22': { top: 72.2, left: 56.5, type: 'Banquet Table', pax: 10 },
+      '26': { top: 72.2, left: 69.5, type: 'Banquet Table', pax: 10 },
+      '30': { top: 85.2, left: 56.5, type: 'Banquet Table', pax: 10 },
+      '28': { top: 85.2, left: 69.5, type: 'Banquet Table', pax: 10 }
     };
 
     const ALL_TABLE_IDS = Object.keys(LOCKED_TABLE_CONFIGS);
@@ -2131,13 +2124,17 @@
       typeEl.value = PLATINUM_ROOMS[rVal] || '';
     }
 
-    function startLiveClock() {
+    function updateClockOnce() {
       const clockEl = document.getElementById('liveWitaClock');
-      setInterval(() => {
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Makassar' });
-        if (clockEl) clockEl.innerText = `${timeStr} WITA`;
-      }, 1000);
+      if (!clockEl) return;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Makassar' });
+      clockEl.innerText = `${timeStr} WITA`;
+    }
+
+    function startLiveClock() {
+      updateClockOnce();
+      setInterval(updateClockOnce, 1000);
     }
 
     function setCloudStatus(isConnected, msg) {
@@ -2177,8 +2174,9 @@
           <div id="spot-${id}" class="spot"
                style="top: ${t.top}%; left: ${t.left}%;"
                data-id="${id}"
+               title="Table #${id}"
                onclick="openBooking('${id}', '${t.type}', ${t.pax})">
-            <span>${labelText}</span>
+            <span style="display:none;">${labelText}</span>
             <span class="pax-tag" id="badge-${id}"></span>
           </div>
         `;
