@@ -2164,25 +2164,25 @@
 
     window.addEventListener('resize', applyMapZoom);
 
-    function renderLockedHotspots() {
-      const layer = document.getElementById('hotspotsLayer');
-      let html = '';
-      ALL_TABLE_IDS.forEach(id => {
-        const t = LOCKED_TABLE_CONFIGS[id];
-        const labelText = id.replace(/[AB]/g, '');
-        html += `
-          <div id="spot-${id}" class="spot"
-               style="top: ${t.top}%; left: ${t.left}%;"
-               data-id="${id}"
-               title="Table #${id}"
-               onclick="openBooking('${id}', '${t.type}', ${t.pax})">
-            <span style="display:none;">${labelText}</span>
-            <span class="pax-tag" id="badge-${id}"></span>
-          </div>
-        `;
-      });
-      layer.innerHTML = html;
-    }
+   function renderLockedHotspots() {
+  const layer = document.getElementById('hotspotsLayer');
+  let html = '';
+  ALL_TABLE_IDS.forEach(id => {
+    const t = LOCKED_TABLE_CONFIGS[id];
+    const labelText = id.replace(/[AB]/g, '');
+    html += `
+      <div id="spot-${id}" class="spot"
+           style="top: ${t.top}%; left: ${t.left}%;"
+           data-id="${id}"
+           title="Table #${id}"
+           onclick="openBooking('${id}', '${t.type}', ${t.pax})">
+        <span>${labelText}</span>
+        <span class="pax-tag" id="badge-${id}"></span>
+      </div>
+    `;
+  });
+  layer.innerHTML = html;
+}
 
     function parseRowToGuests(row) {
       let parsedCart = [];
