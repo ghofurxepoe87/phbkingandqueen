@@ -705,21 +705,22 @@
     .spot {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 3.5%;
+      width: 4.4%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.25);
-      border: 1.5px solid rgba(250, 204, 21, 0.85);
-      color: transparent;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1.5px solid rgba(250, 204, 21, 0.9);
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: clamp(0.45rem, 1.05vw, 0.7rem);
+      font-size: clamp(0.46rem, 1.05vw, 0.72rem);
       line-height: 1;
       cursor: pointer;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
       transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
       user-select: none;
       -webkit-user-select: none;
@@ -728,15 +729,16 @@
 
     @media (max-width: 640px) {
       .spot {
-        width: 4.2%;
-        font-size: clamp(0.48rem, 2.1vw, 0.7rem);
+        width: 5.2%;
+        font-size: clamp(0.5rem, 2.2vw, 0.74rem);
       }
     }
 
     .spot:hover, .spot:active {
       transform: translate(-50%, -50%) scale(1.16);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       color: #0f172a;
+      text-shadow: none;
       z-index: 10;
     }
 
@@ -752,7 +754,8 @@
       background: var(--green-partial) !important;
       border-color: #065f46 !important;
       color: #ffffff !important;
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8) !important;
+      text-shadow: none !important;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.85) !important;
       z-index: 4;
     }
 
@@ -760,7 +763,8 @@
       background: var(--red-full) !important;
       border-color: #991b1b !important;
       color: #ffffff !important;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.8) !important;
+      text-shadow: none !important;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.85) !important;
       z-index: 5;
     }
 
@@ -768,6 +772,7 @@
       animation: pulseHighlight 1s infinite alternate;
       background: #facc15 !important;
       color: #0f172a !important;
+      text-shadow: none !important;
       border: 2.5px solid #ffffff !important;
       z-index: 20 !important;
     }
@@ -2164,25 +2169,25 @@
 
     window.addEventListener('resize', applyMapZoom);
 
-   function renderLockedHotspots() {
-  const layer = document.getElementById('hotspotsLayer');
-  let html = '';
-  ALL_TABLE_IDS.forEach(id => {
-    const t = LOCKED_TABLE_CONFIGS[id];
-    const labelText = id.replace(/[AB]/g, '');
-    html += `
-      <div id="spot-${id}" class="spot"
-           style="top: ${t.top}%; left: ${t.left}%;"
-           data-id="${id}"
-           title="Table #${id}"
-           onclick="openBooking('${id}', '${t.type}', ${t.pax})">
-        <span>${labelText}</span>
-        <span class="pax-tag" id="badge-${id}"></span>
-      </div>
-    `;
-  });
-  layer.innerHTML = html;
-}
+    function renderLockedHotspots() {
+      const layer = document.getElementById('hotspotsLayer');
+      let html = '';
+      ALL_TABLE_IDS.forEach(id => {
+        const t = LOCKED_TABLE_CONFIGS[id];
+        const labelText = id.replace(/[AB]/g, '');
+        html += `
+          <div id="spot-${id}" class="spot"
+               style="top: ${t.top}%; left: ${t.left}%;"
+               data-id="${id}"
+               title="Table #${id}"
+               onclick="openBooking('${id}', '${t.type}', ${t.pax})">
+            <span>${labelText}</span>
+            <span class="pax-tag" id="badge-${id}"></span>
+          </div>
+        `;
+      });
+      layer.innerHTML = html;
+    }
 
     function parseRowToGuests(row) {
       let parsedCart = [];
