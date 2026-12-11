@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
   <title>Ballroom Command - King & Queen of the Night 2027 | Platinum Balikpapan</title>
   
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=3">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon.png?v=3">
-  <link rel="shortcut icon" href="favicon.png?v=3">
-  <link rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon.png?v=4">
+  <link rel="shortcut icon" href="favicon.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=4">
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +16,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Supabase JS Client, HTML2Canvas & jsPDF -->
+  <!-- Supabase JS Client, QRCode, HTML2Canvas & jsPDF -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
@@ -648,25 +649,42 @@
       cursor: pointer;
     }
 
-    /* VIEWPORT DENAH & HOTSPOT TERKUNCI */
+    /* VIEWPORT DENAH & HOTSPOT TERKUNCI (RESPONSIF iOS, ANDROID & PC) */
     .viewport-scroll {
       width: 100%;
-      overflow-x: auto;
+      max-height: 78vh;
+      overflow: auto;
       -webkit-overflow-scrolling: touch;
       background: #0f172a;
-      display: block;
-      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .viewport-scroll {
+        max-height: 70vh;
+        padding: 6px;
+      }
     }
 
     .map-frame {
       position: relative;
       width: 100%;
-      max-width: 1400px;
+      max-width: 560px;
       margin: 0 auto;
       border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-      transition: width 0.2s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: width 0.2s ease, max-width 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .map-frame {
+        max-width: 620px;
+      }
     }
 
     .render-3d-img {
@@ -687,34 +705,41 @@
     .spot {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 3.85%;
+      width: 3.45%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.98);
-      border: 1.8px solid #d97706;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #d97706;
       color: #0f172a;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: clamp(0.46rem, 0.95vw, 0.84rem);
+      font-size: clamp(0.42rem, 1.05vw, 0.7rem);
       line-height: 1;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
       transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
       user-select: none;
       -webkit-user-select: none;
       z-index: 3;
     }
 
+    @media (max-width: 640px) {
+      .spot {
+        width: 4.15%;
+        font-size: clamp(0.48rem, 2.1vw, 0.7rem);
+      }
+    }
+
     .spot:hover, .spot:active {
-      transform: translate(-50%, -50%) scale(1.16);
+      transform: translate(-50%, -50%) scale(1.18);
       z-index: 10;
     }
 
     .spot .pax-tag {
-      font-size: clamp(0.32rem, 0.62vw, 0.52rem);
+      font-size: clamp(0.3rem, 0.6vw, 0.5rem);
       font-weight: 700;
       margin-top: 1px;
       opacity: 0.95;
@@ -724,7 +749,7 @@
       background: var(--green-partial) !important;
       border-color: #065f46 !important;
       color: #ffffff !important;
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.75) !important;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8) !important;
       z-index: 4;
     }
 
@@ -732,7 +757,7 @@
       background: var(--red-full) !important;
       border-color: #991b1b !important;
       color: #ffffff !important;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.75) !important;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.8) !important;
       z-index: 5;
     }
 
@@ -1059,6 +1084,37 @@
       color: #0f172a;
     }
 
+    /* UNIQUE GUEST BARCODE / QR BOX */
+    .cl-barcode-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px dashed #035388;
+      border-radius: 8px;
+      padding: 10px 12px;
+      flex-wrap: wrap;
+    }
+
+    .cl-barcode-qr {
+      width: 86px;
+      height: 86px;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cl-barcode-qr img, .cl-barcode-qr canvas {
+      width: 78px !important;
+      height: 78px !important;
+    }
+
     /* EXECUTIVE DASHBOARD REPORT STYLING */
     .exec-grid {
       display: grid;
@@ -1205,10 +1261,10 @@
         <div>
           <div class="summary-title-row">
             <h2>EXECUTIVE BALLROOM & SHARING REVENUE SUMMARY</h2>
-            <span class="tag-info-blue">SHARING TABLE ENABLED</span>
-            <span class="tag-info-green">OFFICIAL CONFIRMATION LETTER PDF</span>
+            <span class="tag-info-blue">24 TABLES • UNIQUE BARCODE</span>
+            <span class="tag-info-green">AUTO EMAIL + PDF</span>
           </div>
-          <p class="summary-desc">Tap any table on the floor plan to register guests and issue an official Confirmation Letter PDF. Green (&lt;10 Pax) • Red (≥10 Pax).</p>
+          <p class="summary-desc">Tap any table on the floor plan to register guests and issue an official Confirmation Letter PDF with unique barcode. Green (&lt;10 Pax) • Red (≥10 Pax).</p>
         </div>
         <div class="date-pill-gold" id="todayDatePill">Event: 31 Dec 2026</div>
       </div>
@@ -1238,7 +1294,7 @@
             <div class="kpi-icon"><i class="fa-solid fa-user-clock"></i></div>
           </div>
           <div class="kpi-value" id="statPartialCount">0 Tables</div>
-          <div class="kpi-sub">Sharing Open • <strong id="statTablesBooked">0</strong>/<span id="statTotalTables">35</span> Active</div>
+          <div class="kpi-sub">Sharing Open • <strong id="statTablesBooked">0</strong>/<span id="statTotalTables">24</span> Active</div>
         </div>
 
         <div class="kpi-card red" onclick="scrollToDirectory()">
@@ -1259,13 +1315,13 @@
           <i class="fa-solid fa-map-location-dot"></i> MAIN BALLROOM SEATING MAP — KING & QUEEN 2027
         </div>
         <div class="lock-badge">
-          <i class="fa-solid fa-lock"></i> Precision Locked Layout
+          <i class="fa-solid fa-lock"></i> 24-Table Precision Layout
         </div>
       </div>
 
       <div class="floorplan-legend-bar">
         <div class="legend-items">
-          <div class="legend-item"><span class="dot-ind empty"></span> <span id="legendAvailText">Available: 35</span></div>
+          <div class="legend-item"><span class="dot-ind empty"></span> <span id="legendAvailText">Available: 24</span></div>
           <div class="legend-item"><span class="dot-ind partial"></span> <span id="legendPartialText">Partial &lt;10 Pax (Green): 0</span></div>
           <div class="legend-item"><span class="dot-ind full"></span> <span id="legendBookedText">Full ≥10 Pax (Red): 0</span></div>
         </div>
@@ -1280,11 +1336,11 @@
       <div class="viewport-scroll">
         <div class="map-frame" id="mapFrame">
           <img id="mainDenahImg"
-               src="denah.png"
+               src="denah.jpg"
                alt="Ballroom Floor Plan King & Queen 2027"
                class="render-3d-img"
                crossorigin="anonymous"
-               onerror="this.onerror=null; this.src='denah.jpg';">
+               onerror="this.onerror=null; this.src='denah.png';">
           <div class="hotspots-layer" id="hotspotsLayer"></div>
         </div>
       </div>
@@ -1380,7 +1436,7 @@
         <!-- EMAIL & WHATSAPP CONTACT -->
         <div class="form-grid-2">
           <div class="form-row">
-            <label><i class="fa-solid fa-envelope" style="color: #2563eb;"></i> Guest Email (For Auto PDF)</label>
+            <label><i class="fa-solid fa-envelope" style="color: #2563eb;"></i> Guest Email (Auto-Send PDF + Barcode)</label>
             <input type="email" id="guestEmail" name="kq2027_guest_email" autocomplete="off" class="inp-field" placeholder="e.g. guest@email.com">
           </div>
           <div class="form-row">
@@ -1537,7 +1593,7 @@
         <!-- EMAIL & WHATSAPP -->
         <div class="form-grid-2">
           <div class="form-row">
-            <label>Guest Email (For Auto PDF)</label>
+            <label>Guest Email (Auto-Send PDF + Barcode)</label>
             <input type="email" id="regGuestEmail" autocomplete="off" class="inp-field" placeholder="e.g. guest@email.com">
           </div>
           <div class="form-row">
@@ -1662,9 +1718,19 @@
             </tr>
           </table>
 
-          <p style="font-size:0.7rem; color:#475569; line-height:1.45;">
-            <strong>Check-In & Greeter Protocol:</strong> Kindly present this Confirmation Letter (printed or digital PDF) at the Convention Hall Entrance upon arrival. Our Greeter Team will personally escort you to your reserved table.
-          </p>
+          <!-- UNIQUE BARCODE / QR PASS PER GUEST -->
+          <div class="cl-barcode-box">
+            <div style="flex:1; min-width:180px;">
+              <div style="font-size:0.65rem; font-weight:800; color:#035388; text-transform:uppercase;">
+                <i class="fa-solid fa-qrcode"></i> Unique Guest Check-In Barcode
+              </div>
+              <div id="vBarcodeCodeText" style="font-size:0.84rem; font-weight:800; color:#0f172a; margin-top:2px; letter-spacing:0.4px;">-</div>
+              <div style="font-size:0.68rem; color:#475569; margin-top:3px; line-height:1.35;">
+                Each guest receives a distinct barcode. Kindly present this Confirmation Letter at Convention Hall Entrance for greeter escort.
+              </div>
+            </div>
+            <div id="voucherQrContainer" class="cl-barcode-qr"></div>
+          </div>
 
           <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:4px; padding-top:8px; border-top:1px dashed #cbd5e1; font-size:0.7rem;">
             <div>
@@ -1681,7 +1747,7 @@
 
         <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:6px;">
           <label style="font-size:0.74rem; font-weight:800; color:#1e40af;">
-            <i class="fa-solid fa-envelope-circle-check"></i> Recipient Email for Confirmation Letter PDF:
+            <i class="fa-solid fa-envelope-circle-check"></i> Recipient Email for Confirmation Letter PDF + Barcode:
           </label>
           <input type="email" id="voucherRecipientEmail" autocomplete="off" class="inp-field" placeholder="Enter or verify guest email address...">
           <div id="emailDeliveryStatus" style="font-size:0.72rem; font-weight:700; display:none;"></div>
@@ -1725,7 +1791,7 @@
         <div class="exec-grid">
           <div class="exec-box">
             <span>Table Occupancy</span>
-            <strong id="execTablesOccupied" style="color:#035388;">0 / 35 (0%)</strong>
+            <strong id="execTablesOccupied" style="color:#035388;">0 / 24 (0%)</strong>
           </div>
           <div class="exec-box">
             <span>Total Guests (Pax)</span>
@@ -1866,43 +1932,35 @@
       "1128": "PLS (D)", "1129": "PLS (D)"
     };
 
-    // PRECISION LOCKED TABLE COORDINATES (35 TABLES)
+    // 24 NOMOR MEJA BARU SESUAI DENAH PORTRAIT (12 KIRI + 12 KANAN)
     const LOCKED_TABLE_CONFIGS = {
-      '8':   { top: 21.8, left: 34.6, type: 'Banquet Table', pax: 10 },
-      '6':   { top: 28.0, left: 36.1, type: 'Banquet Table', pax: 10 },
-      '2':   { top: 34.1, left: 35.3, type: 'Banquet Table', pax: 10 },
-      '10':  { top: 22.2, left: 44.0, type: 'Banquet Table', pax: 10 },
-      '12':  { top: 33.9, left: 43.9, type: 'Banquet Table', pax: 10 },
-      '16':  { top: 22.5, left: 52.3, type: 'Banquet Table', pax: 10 },
-      '18':  { top: 29.4, left: 52.3, type: 'Banquet Table', pax: 10 },
-      '22':  { top: 22.5, left: 60.1, type: 'Banquet Table', pax: 10 },
-      '20':  { top: 29.9, left: 60.5, type: 'Banquet Table', pax: 10 },
-      '24':  { top: 22.5, left: 68.0, type: 'Banquet Table', pax: 10 },
-      '26':  { top: 34.1, left: 68.9, type: 'Banquet Table', pax: 10 },
-      '32A': { top: 22.7, left: 75.4, type: 'Banquet Table', pax: 10 },
-      '30A': { top: 28.8, left: 75.6, type: 'Banquet Table', pax: 10 },
-      '28':  { top: 34.5, left: 76.8, type: 'Banquet Table', pax: 10 },
-      '32B': { top: 23.6, left: 82.4, type: 'Banquet Table', pax: 10 },
-      '30B': { top: 34.2, left: 84.7, type: 'Banquet Table', pax: 10 },
-      '1':   { top: 52.4, left: 34.5, type: 'VIP Stage Side', pax: 10 },
-      '7':   { top: 52.4, left: 43.4, type: 'Banquet Table', pax: 10 },
-      '13':  { top: 63.0, left: 52.4, type: 'VIP Center', pax: 10 },
-      '17':  { top: 63.0, left: 61.3, type: 'VIP Center', pax: 10 },
-      '37':  { top: 52.2, left: 70.3, type: 'Banquet Table', pax: 10 },
-      '35':  { top: 52.4, left: 79.1, type: 'Banquet Table', pax: 10 },
-      '33':  { top: 52.0, left: 87.9, type: 'Banquet Table', pax: 10 },
-      '3':   { top: 63.1, left: 33.7, type: 'VIP Stage Side', pax: 10 },
-      '9':   { top: 63.1, left: 42.9, type: 'Banquet Table', pax: 10 },
-      '21':  { top: 63.1, left: 71.3, type: 'Banquet Table', pax: 10 },
-      '25':  { top: 63.4, left: 80.6, type: 'Banquet Table', pax: 10 },
-      '31':  { top: 63.1, left: 89.8, type: 'Banquet Table', pax: 10 },
-      '5':   { top: 74.8, left: 32.7, type: 'VIP Stage Side', pax: 10 },
-      '11':  { top: 74.8, left: 42.3, type: 'Banquet Table', pax: 10 },
-      '15':  { top: 74.8, left: 52.2, type: 'Banquet Table', pax: 10 },
-      '19':  { top: 74.8, left: 61.9, type: 'Banquet Table', pax: 10 },
-      '23':  { top: 74.8, left: 71.8, type: 'Banquet Table', pax: 10 },
-      '27':  { top: 74.8, left: 81.6, type: 'Banquet Table', pax: 10 },
-      '29':  { top: 74.8, left: 91.4, type: 'Banquet Table', pax: 10 }
+      // Sisi Kiri — Baris 1 s.d. 6 (Kolom Luar & Kolom Dalam)
+      '3':  { top: 23.2, left: 19.6, type: 'VIP Stage Side', pax: 10 },
+      '1':  { top: 23.2, left: 33.4, type: 'VIP Stage Side', pax: 10 },
+      '5':  { top: 34.4, left: 19.6, type: 'VIP Stage Side', pax: 10 },
+      '7':  { top: 34.4, left: 33.4, type: 'Banquet Table', pax: 10 },
+      '11': { top: 46.2, left: 17.5, type: 'Banquet Table', pax: 10 },
+      '9':  { top: 46.2, left: 30.8, type: 'Banquet Table', pax: 10 },
+      '13': { top: 58.6, left: 20.6, type: 'Banquet Table', pax: 10 },
+      '15': { top: 58.6, left: 33.4, type: 'Banquet Table', pax: 10 },
+      '19': { top: 70.0, left: 20.6, type: 'Banquet Table', pax: 10 },
+      '17': { top: 70.0, left: 33.4, type: 'Banquet Table', pax: 10 },
+      '21': { top: 81.2, left: 20.0, type: 'Banquet Table', pax: 10 },
+      '23': { top: 81.2, left: 33.4, type: 'Banquet Table', pax: 10 },
+
+      // Sisi Kanan — Baris 1 s.d. 6 (Kolom Dalam & Kolom Luar)
+      '2':  { top: 23.2, left: 60.6, type: 'VIP Stage Side', pax: 10 },
+      '6':  { top: 23.2, left: 74.4, type: 'Banquet Table', pax: 10 },
+      '10': { top: 34.4, left: 60.6, type: 'Banquet Table', pax: 10 },
+      '8':  { top: 34.4, left: 74.4, type: 'Banquet Table', pax: 10 },
+      '12': { top: 46.2, left: 64.2, type: 'VIP Center', pax: 10 },
+      '16': { top: 46.2, left: 77.6, type: 'Banquet Table', pax: 10 },
+      '20': { top: 58.6, left: 60.6, type: 'Banquet Table', pax: 10 },
+      '18': { top: 58.6, left: 73.6, type: 'Banquet Table', pax: 10 },
+      '22': { top: 70.0, left: 60.6, type: 'Banquet Table', pax: 10 },
+      '26': { top: 70.0, left: 73.6, type: 'Banquet Table', pax: 10 },
+      '30': { top: 81.2, left: 60.6, type: 'Banquet Table', pax: 10 },
+      '28': { top: 81.2, left: 74.2, type: 'Banquet Table', pax: 10 }
     };
 
     const ALL_TABLE_IDS = Object.keys(LOCKED_TABLE_CONFIGS);
@@ -1922,6 +1980,28 @@
     let activeVoucherData = null;
     let cachedLogoBase64 = null;
     let mapWidthPercent = 100;
+
+    function getUniqueGuestBarcodeCode(tableId, guest) {
+      const cleanGuestCode = String(guest.id || 'G').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+      return `PHB-KQ27-T${String(tableId).toUpperCase()}-${cleanGuestCode}`;
+    }
+
+    function renderGuestUniqueQR(containerEl, payloadText) {
+      if (!containerEl || typeof QRCode === 'undefined') return null;
+      containerEl.innerHTML = '';
+      new QRCode(containerEl, {
+        text: payloadText,
+        width: 156,
+        height: 156,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      const canvas = containerEl.querySelector('canvas');
+      if (canvas) return canvas.toDataURL('image/png');
+      const img = containerEl.querySelector('img');
+      return img ? img.src : null;
+    }
 
     function forceFaviconRefresh() {
       const iconUrl = 'favicon.png?v=' + Date.now().toString().slice(-5);
@@ -2069,22 +2149,24 @@
       updateMenuCountBadge();
       document.getElementById('statTotalTables').innerText = TOTAL_TABLES_COUNT;
       renderLockedHotspots();
+      applyMapZoom();
       await fetchAllCloudData();
       subscribeRealtime();
     });
+
+    window.addEventListener('resize', applyMapZoom);
 
     function renderLockedHotspots() {
       const layer = document.getElementById('hotspotsLayer');
       let html = '';
       ALL_TABLE_IDS.forEach(id => {
         const t = LOCKED_TABLE_CONFIGS[id];
-        const labelText = id.replace(/[AB]/g, '');
         html += `
           <div id="spot-${id}" class="spot"
                style="top: ${t.top}%; left: ${t.left}%;"
                data-id="${id}"
                onclick="openBooking('${id}', '${t.type}', ${t.pax})">
-            <span>${labelText}</span>
+            <span>${id}</span>
             <span class="pax-tag" id="badge-${id}"></span>
           </div>
         `;
@@ -2097,13 +2179,13 @@
       try { if (row.cart_items) parsedCart = JSON.parse(row.cart_items); } catch(e){}
 
       if (parsedCart && !Array.isArray(parsedCart) && parsedCart._v2_sharing && Array.isArray(parsedCart.guests)) {
-        return parsedCart.guests.map(g => {
+        return parsedCart.guests.map((g, i) => {
           const adults = g.adults !== undefined ? Number(g.adults) : (Number(g.pax) || 0);
           const children = g.children !== undefined ? Number(g.children) : 0;
           const totalPax = (adults + children) > 0 ? (adults + children) : (Number(g.pax) || 0);
           const isComp = g.guest_type === 'Compulsory In-House';
           return {
-            id: g.id || ('CL-' + Math.random().toString(36).slice(2, 8).toUpperCase()),
+            id: g.id || ('CL-' + (i + 1) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase()),
             name: g.name || '',
             email: g.email || '',
             phone: g.phone || '',
@@ -2136,7 +2218,7 @@
       const totalPax = Number(row.pax) || 0;
 
       return [{
-        id: 'CL-LEGACY',
+        id: 'CL-' + String(row.table_id || '0').replace(/[^A-Za-z0-9]/g, ''),
         name: row.guest_name || '',
         email: '',
         phone: row.guest_phone || '',
@@ -2178,6 +2260,7 @@
               } catch (e) {}
               return;
             }
+            if (!LOCKED_TABLE_CONFIGS[tid]) return;
             const guestsList = parseRowToGuests(row);
             if (guestsList.length > 0) {
               bookings[tid] = { guests: guestsList };
@@ -2336,16 +2419,18 @@
 
       const matches = [];
       ALL_TABLE_IDS.forEach(id => {
-        const cleanTableNum = id.replace(/[AB]/g, '').toLowerCase();
+        const cleanTableNum = id.toLowerCase();
         const guests = bookings[id] ? bookings[id].guests : [];
         let tableMatched = false;
 
         guests.forEach((g, idx) => {
+          const codeStr = getUniqueGuestBarcodeCode(id, g).toLowerCase();
           const matchName = (g.name || '').toLowerCase().includes(q);
           const matchEmail = (g.email || '').toLowerCase().includes(q);
           const matchRoom = (g.room_no || '').toLowerCase().includes(q);
-          const matchTable = cleanTableNum === q || id.toLowerCase() === q;
-          if (matchName || matchEmail || matchRoom || matchTable) {
+          const matchCode = codeStr.includes(q);
+          const matchTable = cleanTableNum === q;
+          if (matchName || matchEmail || matchRoom || matchCode || matchTable) {
             matches.push({ id, g, idx, totalTablePax: getTableTotalPax(id), isSharing: guests.length > 1 });
             tableMatched = true;
           }
@@ -2368,6 +2453,7 @@
             <div class="greeter-match-card" onclick="focusTableOnMap('${id}')">
               <div>
                 <div style="font-size:0.84rem; font-weight:800; color:#0f172a;">${g.name} ${shareBadge}</div>
+                <div style="font-size:0.66rem; font-weight:700; color:#035388; margin-top:1px;">${getUniqueGuestBarcodeCode(id, g)}</div>
                 <div style="font-size:0.72rem; color:#0369a1; margin-top:2px;">${roomInfo}</div>
                 <div style="font-size:0.7rem; color:#475569; margin-top:2px;">${g.adults} Adults, ${g.children} Children (Total: ${g.pax} Pax)</div>
               </div>
@@ -2416,7 +2502,7 @@
         const totalTablePax = getTableTotalPax(id);
         guests.forEach((g, idx) => {
           if (filterQuery) {
-            const hay = `${id} ${g.name} ${g.email} ${g.room_no} ${g.room_type} ${g.guest_type}`.toLowerCase();
+            const hay = `${id} ${g.name} ${g.email} ${g.room_no} ${g.room_type} ${g.guest_type} ${getUniqueGuestBarcodeCode(id, g)}`.toLowerCase();
             if (!hay.includes(filterQuery)) return;
           }
           rows.push({ id, g, idx, totalTablePax, isSharing: guests.length > 1 });
@@ -2446,7 +2532,7 @@
           <tr style="cursor:pointer;" onclick="openBooking('${id}', '${t.type}', ${t.pax}, ${idx})">
             <td><strong>#${id}</strong>${shareBadge}</td>
             <td>${badgeHtml}</td>
-            <td><strong>${g.name}</strong></td>
+            <td><strong>${g.name}</strong><br><small style="color:#64748b; font-size:0.65rem;">${getUniqueGuestBarcodeCode(id, g)}</small></td>
             <td style="color:#2563eb;">${g.email || '—'}</td>
             <td>${segLabel}</td>
             <td>${roomDisplay}</td>
@@ -2629,7 +2715,8 @@
     function openRegistrationModal() {
       const select = document.getElementById('regTableIdSelect');
       let html = '<option value="">-- Select Table Number --</option>';
-      ALL_TABLE_IDS.forEach(id => {
+      const sortedIds = [...ALL_TABLE_IDS].sort((a, b) => Number(a) - Number(b));
+      sortedIds.forEach(id => {
         const currentPax = getTableTotalPax(id);
         const guestCount = bookings[id] ? bookings[id].guests.length : 0;
         const statusInfo = currentPax === 0
@@ -2655,859 +2742,4 @@
 
     async function saveRegistrationBooking() {
       const tid = document.getElementById('regTableIdSelect').value;
-      const gType = document.getElementById('regGuestType').value;
-      const name = document.getElementById('regGuestName').value.trim();
-      const email = document.getElementById('regGuestEmail').value.trim();
-      const isComp = gType === 'Compulsory In-House';
-      const roomNo = isComp ? document.getElementById('regGuestRoomNo').value : '';
-      const roomType = isComp ? (document.getElementById('regGuestRoomType').value.trim() || (PLATINUM_ROOMS[roomNo] || '')) : '';
-      const phone = document.getElementById('regGuestPhone').value.trim();
-      const adults = Math.max(0, parseInt(document.getElementById('regGuestAdults').value, 10) || 0);
-      const children = Math.max(0, parseInt(document.getElementById('regGuestChildren').value, 10) || 0);
-      const totalPax = adults + children;
-      const rawDP = document.getElementById('regGuestDP').value.replace(/[^0-9]/g, '');
-      const amountVal = rawDP ? parseInt(rawDP, 10) : 0;
-      const staff = document.getElementById('regGuestCreatedBy').value.trim();
-
-      if (!tid || !name) { alert('Please select a table and enter the guest name.'); return; }
-      if (totalPax <= 0) { alert('Total pax (Adults + Children) must be at least 1.'); return; }
-      if (isComp && !roomNo) { alert('Please select a Room Number for Compulsory In-House Guest.'); return; }
-      localStorage.setItem('last_staff_name', staff);
-
-      const now = new Date();
-      const timestamp = `${now.toLocaleDateString('en-GB')} - ${now.toLocaleTimeString('en-GB')} WITA`;
-
-      const newGuestObj = {
-        id: 'CL-' + Date.now().toString().slice(-6),
-        name: name,
-        email: email,
-        phone: phone,
-        room_no: roomNo,
-        room_type: roomType,
-        adults: adults,
-        children: children,
-        pax: totalPax,
-        dp: amountVal,
-        balance: 0,
-        time: '19:00 WITA',
-        notes: '',
-        cart_items: [],
-        created_by: staff,
-        timestamp: timestamp,
-        guest_type: gType
-      };
-
-      const existingGuests = bookings[tid] ? [...bookings[tid].guests] : [];
-      existingGuests.push(newGuestObj);
-
-      const { error } = await persistTableGuestsToCloud(tid, existingGuests);
-      if (error) {
-        alert('Failed to save to database: ' + error.message);
-        return;
-      }
-      closeRegistrationModal();
-      await fetchAllCloudData();
-      showGuestVoucherModal(tid, newGuestObj);
-    }
-
-    function openBooking(tableId, tableType, defaultPax, selectGuestIndex = 0) {
-      currentTable = String(tableId);
-      document.getElementById('modalTitle').innerText = '#' + tableId + ' (' + tableType + ')';
-      populateBookingMenuDropdown();
-
-      const guests = bookings[tableId] ? bookings[tableId].guests : [];
-      renderSharingListInModal(guests, selectGuestIndex);
-
-      if (guests.length > 0 && selectGuestIndex >= 0 && guests[selectGuestIndex]) {
-        loadGuestIntoForm(selectGuestIndex);
-      } else {
-        prepareNewSharingGuest();
-      }
-
-      document.getElementById('bookingModal').classList.add('open');
-    }
-
-    function renderSharingListInModal(guests, activeIdx) {
-      const box = document.getElementById('tableSharingSection');
-      const listEl = document.getElementById('sharingGuestsList');
-      const countEl = document.getElementById('sharingGuestCount');
-
-      if (!guests || guests.length === 0) {
-        box.style.display = 'none';
-        return;
-      }
-
-      box.style.display = 'flex';
-      countEl.innerText = guests.length;
-      listEl.innerHTML = guests.map((g, idx) => {
-        const isActive = idx === activeIdx ? 'active-edit' : '';
-        const rmInfo = (g.guest_type === 'Compulsory In-House' && g.room_no) ? ` • Rm ${g.room_no}` : '';
-        return `
-          <div class="sharing-item-card ${isActive}">
-            <div style="cursor:pointer; flex:1;" onclick="loadGuestIntoForm(${idx})">
-              <strong style="font-size:0.78rem; color:#0f172a;">${idx + 1}. ${g.name}</strong>
-              <div style="font-size:0.68rem; color:#475569;">${g.adults}A + ${g.children}C (${g.pax} Pax)${rmInfo} • Rp ${(g.dp || 0).toLocaleString('id-ID')}</div>
-            </div>
-            <div style="display:flex; gap:4px;">
-              <button type="button" class="btn-vhp-outline" style="padding:4px 8px; font-size:0.68rem;" title="Confirmation Letter PDF"
-                      onclick="openVoucherByTableAndIndex('${currentTable}', ${idx})">
-                <i class="fa-solid fa-file-contract" style="color:#035388;"></i>
-              </button>
-              <button type="button" class="btn-vhp-outline" style="padding:4px 8px; font-size:0.68rem;" onclick="loadGuestIntoForm(${idx})">
-                <i class="fa-solid fa-pen"></i> Edit
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function loadGuestIntoForm(idx) {
-      const guests = bookings[currentTable] ? bookings[currentTable].guests : [];
-      const data = guests[idx];
-      if (!data) return;
-
-      editingGuestIndex = idx;
-      renderSharingListInModal(guests, idx);
-
-      document.getElementById('formModeTitle').innerText = `Edit Guest #${idx + 1}: ${data.name}`;
-      document.getElementById('editingBadge').style.display = 'inline-block';
-      document.getElementById('btnRemoveBooking').style.display = 'inline-flex';
-      document.getElementById('btnOpenVoucherFromEdit').style.display = 'inline-flex';
-
-      document.getElementById('guestType').value = data.guest_type || 'Commercial Guest';
-      toggleInHouseFields();
-      document.getElementById('guestName').value = data.name || '';
-      if (data.guest_type === 'Compulsory In-House') {
-        document.getElementById('guestRoomNo').value = data.room_no || '';
-        document.getElementById('guestRoomType').value = data.room_type || (PLATINUM_ROOMS[data.room_no] || '');
-      }
-      document.getElementById('guestEmail').value = data.email || '';
-      document.getElementById('guestPhone').value = data.phone || '';
-      document.getElementById('guestAdults').value = data.adults !== undefined ? data.adults : (data.pax || 5);
-      document.getElementById('guestChildren').value = data.children !== undefined ? data.children : 0;
-      document.getElementById('guestDP').value = data.dp ? parseInt(data.dp, 10).toLocaleString('id-ID') : '';
-      document.getElementById('guestTime').value = data.time || '19:00 WITA';
-      document.getElementById('guestCreatedBy').value = data.created_by || '';
-      document.getElementById('guestNotes').value = data.notes || '';
-      currentCart = data.cart_items ? JSON.parse(JSON.stringify(data.cart_items)) : [];
-
-      recalcModalPax();
-      renderBookingCart();
-    }
-
-    function prepareNewSharingGuest() {
-      const guests = bookings[currentTable] ? bookings[currentTable].guests : [];
-      editingGuestIndex = -1;
-      renderSharingListInModal(guests, -1);
-
-      const usedPax = getTableTotalPax(currentTable);
-      const remainingPax = Math.max(1, 10 - usedPax);
-
-      document.getElementById('formModeTitle').innerText = guests.length > 0
-        ? `Add Sharing Guest (Remaining Seats: ${Math.max(0, 10 - usedPax)} Pax)`
-        : 'Register First Guest at This Table';
-      document.getElementById('editingBadge').style.display = 'none';
-      document.getElementById('btnRemoveBooking').style.display = 'none';
-      document.getElementById('btnOpenVoucherFromEdit').style.display = 'none';
-
-      document.getElementById('guestType').value = 'Commercial Guest';
-      toggleInHouseFields();
-      document.getElementById('guestName').value = '';
-      document.getElementById('guestEmail').value = '';
-      document.getElementById('guestPhone').value = '';
-      document.getElementById('guestAdults').value = guests.length > 0 ? remainingPax : 10;
-      document.getElementById('guestChildren').value = 0;
-      document.getElementById('guestDP').value = '';
-      document.getElementById('guestCreatedBy').value = localStorage.getItem('last_staff_name') || '';
-      document.getElementById('guestNotes').value = '';
-      currentCart = [];
-
-      recalcModalPax();
-      renderBookingCart();
-    }
-
-    function closeBookingModal() { document.getElementById('bookingModal').classList.remove('open'); currentTable = null; editingGuestIndex = -1; }
-
-    function populateBookingMenuDropdown() {
-      const dropdown = document.getElementById('selectMasterMenuDropdown');
-      if (!dropdown) return;
-      let html = '<option value="">-- Select Package / Menu --</option>';
-      masterMenu.forEach(item => {
-        html += `<option value="${item.id}">${item.name} - Rp ${Number(item.price).toLocaleString('id-ID')}</option>`;
-      });
-      dropdown.innerHTML = html;
-    }
-
-    function addCartItemFromDropdown() {
-      const dropdown = document.getElementById('selectMasterMenuDropdown');
-      const selectedVal = dropdown.value;
-      if (!selectedVal) return;
-      const menuItem = masterMenu.find(m => String(m.id) === String(selectedVal));
-      if (!menuItem) return;
-      const existing = currentCart.find(c => String(c.id) === String(menuItem.id));
-      if (existing) existing.qty += 1;
-      else currentCart.push({ id: menuItem.id, name: menuItem.name, price: Number(menuItem.price), qty: 1 });
-      dropdown.value = '';
-      renderBookingCart();
-    }
-
-    function addCustomCartItem() {
-      const name = document.getElementById('customMenuName').value.trim();
-      const rawPrice = document.getElementById('customMenuPrice').value.replace(/[^0-9]/g, '');
-      if (!name || !rawPrice) {
-        alert('Please enter both custom item name and price.');
-        return;
-      }
-      currentCart.push({ id: 'custom-' + Date.now(), name, price: parseInt(rawPrice, 10), qty: 1 });
-      document.getElementById('customMenuName').value = '';
-      document.getElementById('customMenuPrice').value = '';
-      renderBookingCart();
-    }
-
-    function changeCartQty(id, delta) {
-      const item = currentCart.find(c => String(c.id) === String(id));
-      if (item) {
-        item.qty += delta;
-        if (item.qty <= 0) currentCart = currentCart.filter(c => String(c.id) !== String(id));
-      }
-      renderBookingCart();
-    }
-
-    function calculateCartTotal(cartArray) { return cartArray.reduce((sum, item) => sum + (Number(item.price) * Number(item.qty)), 0); }
-
-    function renderBookingCart() {
-      const container = document.getElementById('bookingCartItemsContainer');
-      const totalDisplay = document.getElementById('bookingCartTotalDisplay');
-      if (currentCart.length === 0) {
-        container.innerHTML = '<div style="font-size:0.72rem; color:var(--text-muted); text-align:center; padding:4px;">No package or add-on items selected.</div>';
-        totalDisplay.innerText = 'Rp 0';
-        updateBalanceDisplay();
-        return;
-      }
-      let html = '', grandTotal = 0;
-      currentCart.forEach(item => {
-        const subtotal = Number(item.price) * Number(item.qty);
-        grandTotal += subtotal;
-        html += `
-          <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:8px; padding:6px 10px; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <strong style="font-size:0.76rem;">${item.name}</strong>
-              <div style="font-size:0.66rem; color:#059669;">Rp ${Number(item.price).toLocaleString('id-ID')} × ${item.qty}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button type="button" onclick="changeCartQty('${item.id}', -1)" style="background:#e2e8f0; border:none; width:24px; height:24px; border-radius:4px; cursor:pointer;">-</button>
-              <span style="font-size:0.78rem; font-weight:700;">${item.qty}</span>
-              <button type="button" onclick="changeCartQty('${item.id}', 1)" style="background:#e2e8f0; border:none; width:24px; height:24px; border-radius:4px; cursor:pointer;">+</button>
-            </div>
-          </div>
-        `;
-      });
-      container.innerHTML = html;
-      totalDisplay.innerText = 'Rp ' + grandTotal.toLocaleString('id-ID');
-      updateBalanceDisplay();
-    }
-
-    function updateBalanceDisplay() {
-      const gType = document.getElementById('guestType').value;
-      const balanceEl = document.getElementById('bookingBalanceDisplay');
-      const subTextEl = document.getElementById('balanceSubText');
-      const rawDP = document.getElementById('guestDP').value.replace(/[^0-9]/g, '');
-      const dp = rawDP ? parseInt(rawDP, 10) : 0;
-
-      if (gType === 'Compulsory In-House') {
-        balanceEl.innerHTML = `<span style="color:var(--vhp-blue); font-weight:800;">Rp ${dp.toLocaleString('id-ID')}</span>`;
-        subTextEl.innerText = 'Recorded in Executive Dashboard (Hidden on Guest PDF)';
-        return;
-      }
-
-      subTextEl.innerText = 'Total Consumption minus Deposit';
-      const totalKonsumsi = calculateCartTotal(currentCart);
-      const balance = totalKonsumsi - dp;
-      if (balance > 0) balanceEl.innerHTML = `<span style="color:#ef4444;">Due Rp ${balance.toLocaleString('id-ID')}</span>`;
-      else if (balance < 0) balanceEl.innerHTML = `<span style="color:#059669;">Overpaid Rp ${Math.abs(balance).toLocaleString('id-ID')}</span>`;
-      else balanceEl.innerHTML = `<span style="color:#059669;">SETTLED (Rp 0)</span>`;
-    }
-
-    async function saveBooking() {
-      const name = document.getElementById('guestName').value.trim();
-      const email = document.getElementById('guestEmail').value.trim();
-      const gType = document.getElementById('guestType').value;
-      const isComp = gType === 'Compulsory In-House';
-      const roomNo = isComp ? document.getElementById('guestRoomNo').value : '';
-      const roomType = isComp ? (document.getElementById('guestRoomType').value.trim() || (PLATINUM_ROOMS[roomNo] || '')) : '';
-      const phone = document.getElementById('guestPhone').value.trim();
-      const adults = Math.max(0, parseInt(document.getElementById('guestAdults').value, 10) || 0);
-      const children = Math.max(0, parseInt(document.getElementById('guestChildren').value, 10) || 0);
-      const totalPax = adults + children;
-      const rawDP = document.getElementById('guestDP').value.replace(/[^0-9]/g, '');
-      const amountVal = rawDP ? parseInt(rawDP, 10) : 0;
-      const totalKonsumsi = isComp ? 0 : calculateCartTotal(currentCart);
-      const balance = isComp ? 0 : (totalKonsumsi - amountVal);
-      const staff = document.getElementById('guestCreatedBy').value.trim();
-
-      if (!name) { alert('Please enter the guest name.'); return; }
-      if (totalPax <= 0) { alert('Total pax (Adults + Children) must be at least 1.'); return; }
-      if (isComp && !roomNo) { alert('Please select a Room Number for Compulsory In-House Guest.'); return; }
-      localStorage.setItem('last_staff_name', staff);
-
-      const now = new Date();
-      const timestamp = `${now.toLocaleDateString('en-GB')} - ${now.toLocaleTimeString('en-GB')} WITA`;
-      const savedTableId = currentTable;
-
-      const guestObj = {
-        id: editingGuestIndex >= 0 && bookings[savedTableId]?.guests[editingGuestIndex]?.id
-          ? bookings[savedTableId].guests[editingGuestIndex].id
-          : 'CL-' + Date.now().toString().slice(-6),
-        name: name,
-        email: email,
-        phone: phone,
-        room_no: roomNo,
-        room_type: roomType,
-        adults: adults,
-        children: children,
-        pax: totalPax,
-        dp: amountVal,
-        balance: balance,
-        time: document.getElementById('guestTime').value,
-        notes: document.getElementById('guestNotes').value.trim(),
-        cart_items: isComp ? [] : JSON.parse(JSON.stringify(currentCart)),
-        created_by: staff,
-        timestamp: timestamp,
-        guest_type: gType
-      };
-
-      const updatedGuests = bookings[savedTableId] ? [...bookings[savedTableId].guests] : [];
-      if (editingGuestIndex >= 0 && updatedGuests[editingGuestIndex]) {
-        updatedGuests[editingGuestIndex] = guestObj;
-      } else {
-        updatedGuests.push(guestObj);
-      }
-
-      const { error } = await persistTableGuestsToCloud(savedTableId, updatedGuests);
-      if (error) {
-        alert('Failed to save to database: ' + error.message);
-        return;
-      }
-      closeBookingModal();
-      await fetchAllCloudData();
-      showGuestVoucherModal(savedTableId, guestObj);
-    }
-
-    async function deleteCurrentGuestEntry() {
-      if (editingGuestIndex < 0 || !bookings[currentTable]) return;
-      const targetName = bookings[currentTable].guests[editingGuestIndex]?.name || 'this guest';
-      if (!confirm(`Delete reservation for "${targetName}" from Table #${currentTable}?`)) return;
-
-      const updatedGuests = bookings[currentTable].guests.filter((_, idx) => idx !== editingGuestIndex);
-      const { error } = await persistTableGuestsToCloud(currentTable, updatedGuests);
-      if (error) {
-        alert('Failed to delete record: ' + error.message);
-        return;
-      }
-      closeBookingModal();
-      await fetchAllCloudData();
-    }
-
-    // GENERATE A4 OFFICIAL CONFIRMATION LETTER PDF WITH PLATINUM HOTEL LOGO
-    function createConfirmationLetterPDF(tableId, guest) {
-      const isComp = guest.guest_type === 'Compulsory In-House';
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-
-      doc.setDrawColor(3, 83, 136);
-      doc.setLineWidth(0.7);
-      doc.rect(10, 10, 190, 277);
-      doc.setDrawColor(217, 119, 6);
-      doc.setLineWidth(0.3);
-      doc.rect(11.8, 11.8, 186.4, 273.4);
-
-      if (cachedLogoBase64 && cachedLogoBase64.dataUrl) {
-        const logoH = 16;
-        const logoW = Math.min(52, logoH * cachedLogoBase64.ratio);
-        doc.addImage(cachedLogoBase64.dataUrl, 'PNG', 18, 16, logoW, logoH);
-      } else {
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(14);
-        doc.setTextColor(3, 83, 136);
-        doc.text('PLATINUM HOTEL', 18, 24);
-        doc.setFontSize(8.5);
-        doc.setTextColor(217, 119, 6);
-        doc.text('& CONVENTION HALL BALIKPAPAN', 18, 29);
-      }
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.8);
-      doc.setTextColor(3, 83, 136);
-      doc.text('PLATINUM HOTEL & CONVENTION HALL BALIKPAPAN', 192, 20, { align: 'right' });
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.6);
-      doc.setTextColor(71, 85, 105);
-      doc.text('Jl. Soekarno Hatta Km. 5, Balikpapan 76125, East Kalimantan', 192, 25, { align: 'right' });
-      doc.text('Tel: +62 542 883 0228 • Web: platinumhotelindonesia.com', 192, 29.5, { align: 'right' });
-
-      doc.setDrawColor(3, 83, 136);
-      doc.setLineWidth(0.8);
-      doc.line(18, 36, 192, 36);
-      doc.setDrawColor(217, 119, 6);
-      doc.setLineWidth(0.4);
-      doc.line(18, 37.5, 192, 37.5);
-
-      doc.setFillColor(248, 250, 252);
-      doc.rect(18, 41, 174, 15, 'F');
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(15);
-      doc.setTextColor(3, 83, 136);
-      doc.text('CONFIRMATION LETTER', 105, 48.5, { align: 'center' });
-      doc.setFontSize(8.5);
-      doc.setTextColor(180, 83, 9);
-      doc.text("KING & QUEEN OF THE NIGHT 2027 — NEW YEAR'S EVE GALA CELEBRATION", 105, 53.5, { align: 'center' });
-
-      const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9);
-      doc.setTextColor(71, 85, 105);
-      doc.text(`Ref. Number : ${guest.id || 'CL-KQ2027'}`, 18, 64);
-      doc.text(`Date Issued : ${todayStr}`, 192, 64, { align: 'right' });
-
-      doc.setTextColor(15, 23, 42);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.8);
-      doc.text('Dear,', 18, 74);
-      doc.setFont('helvetica', 'bold');
-      doc.text(guest.name, 18, 79.5);
-
-      doc.setFont('helvetica', 'normal');
-      const introText = "Warmest greetings from Platinum Hotel & Convention Hall Balikpapan. Thank you for choosing to celebrate the New Year with us. We are delighted to formally confirm your table reservation for our grand New Year's Eve Gala, King & Queen of the Night 2027, as detailed in the official registration form below:";
-      const splitIntro = doc.splitTextToSize(introText, 174);
-      doc.text(splitIntro, 18, 87);
-
-      let y = 104;
-      const rowH = 9.5;
-      const drawFormRow = (label, value, highlight = false) => {
-        doc.setFillColor(241, 245, 249);
-        doc.setDrawColor(203, 213, 225);
-        doc.setLineWidth(0.25);
-        doc.rect(18, y, 64, rowH, 'FD');
-
-        doc.setFillColor(255, 255, 255);
-        doc.rect(82, y, 110, rowH, 'FD');
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
-        doc.setTextColor(51, 65, 85);
-        doc.text(label, 21, y + 6.2);
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(highlight ? 10.5 : 9.2);
-        if (highlight) doc.setTextColor(3, 83, 136);
-        else doc.setTextColor(15, 23, 42);
-        doc.text(String(value || '-'), 85, y + 6.2);
-
-        y += rowH;
-      };
-
-      drawFormRow('Guest Full Name', guest.name);
-      drawFormRow('Assigned Ballroom Table', `TABLE #${tableId}`, true);
-      drawFormRow('Reservation Category', isComp ? 'Compulsory In-House Guest' : 'Commercial / Walk-In Guest');
-      if (isComp && guest.room_no) {
-        drawFormRow('Room Number & Type', `Room ${guest.room_no} — ${guest.room_type || '-'}`);
-      }
-      drawFormRow('Email & Contact Phone', `${guest.email || '-'}  |  ${guest.phone || '-'}`);
-      drawFormRow('Party Size Breakdown', `${guest.adults} Adults, ${guest.children} Children (Total: ${guest.pax} Pax)`);
-      drawFormRow('Event Date & Arrival Time', `31 December 2026 • ${guest.time || '19:00 WITA'}`);
-      drawFormRow('Event Venue', 'Convention Hall - Platinum Hotel Balikpapan');
-
-      if (!isComp) {
-        drawFormRow('Deposit / Down Payment', `Rp ${(guest.dp || 0).toLocaleString('id-ID')}`);
-        if (guest.balance > 0) {
-          drawFormRow('Remaining Balance Due', `Rp ${guest.balance.toLocaleString('id-ID')}`);
-        }
-      }
-
-      if (guest.notes) {
-        drawFormRow('Special Requests / Notes', guest.notes.slice(0, 58));
-      }
-
-      y += 6;
-      doc.setFillColor(254, 252, 232);
-      doc.setDrawColor(253, 224, 71);
-      doc.roundedRect(18, y, 174, 23, 2, 2, 'FD');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.8);
-      doc.setTextColor(146, 64, 14);
-      doc.text('CHECK-IN & GREETER ESCORT PROTOCOL:', 22, y + 6.5);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.3);
-      doc.setTextColor(120, 53, 15);
-      doc.text('1. Kindly present this Confirmation Letter (printed or digital PDF) at the Convention Hall Entrance upon arrival.', 22, y + 12.5);
-      doc.text(`2. Our Greeter Team will verify your registration and escort your party directly to Table #${tableId}.`, 22, y + 18);
-
-      y += 32;
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(15, 23, 42);
-      doc.text('We look forward to welcoming you and creating an unforgettable New Year celebration.', 18, y);
-
-      y += 10;
-      doc.text('Sincerely yours,', 18, y);
-      doc.text('Prepared & Verified By,', 140, y);
-
-      y += 16;
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(3, 83, 136);
-      doc.text('Management', 18, y);
-      doc.setTextColor(15, 23, 42);
-      doc.text(guest.created_by || 'Banquet Operations', 140, y);
-
-      y += 4.5;
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(71, 85, 105);
-      doc.text('Platinum Hotel & Convention Hall Balikpapan', 18, y);
-      doc.text('Banquet & Hospitality Team', 140, y);
-
-      const safeName = guest.name.replace(/[^a-zA-Z0-9]/g, '_');
-      const filename = `Confirmation_Letter_Table_${tableId}_${safeName}.pdf`;
-      return { doc, filename };
-    }
-
-    function openVoucherByTableAndIndex(tableId, idx) {
-      const g = bookings[tableId]?.guests[idx];
-      if (!g) return;
-      showGuestVoucherModal(tableId, g);
-    }
-
-    function openCurrentGuestVoucher() {
-      if (!currentTable || editingGuestIndex < 0) return;
-      openVoucherByTableAndIndex(currentTable, editingGuestIndex);
-    }
-
-    function showGuestVoucherModal(tableId, guestObj) {
-      activeVoucherData = { tableId: String(tableId), guest: guestObj };
-      const isComp = guestObj.guest_type === 'Compulsory In-House';
-      const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
-
-      document.getElementById('vBookingRef').innerText = guestObj.id || `CL-KQ2027-T${tableId}`;
-      document.getElementById('vLetterDate').innerText = todayStr;
-      document.getElementById('vSalutationName').innerText = guestObj.name;
-      document.getElementById('vGuestName').innerText = guestObj.name;
-      document.getElementById('vTableNo').innerText = `TABLE #${tableId}`;
-      document.getElementById('vGuestType').innerText = isComp ? 'Compulsory In-House Guest' : 'Commercial / Walk-In Guest';
-      document.getElementById('vContactInfo').innerText = `${guestObj.email || '-'}  |  ${guestObj.phone || '-'}`;
-
-      const roomRow = document.getElementById('vRoomRow');
-      if (isComp && guestObj.room_no) {
-        roomRow.style.display = 'table-row';
-        document.getElementById('vRoomInfo').innerText = `Room ${guestObj.room_no} (${guestObj.room_type || '-'})`;
-      } else {
-        roomRow.style.display = 'none';
-      }
-
-      document.getElementById('vPaxBreakdown').innerText = `${guestObj.adults} Adults, ${guestObj.children} Children (Total: ${guestObj.pax} Pax)`;
-      document.getElementById('vArrivalTime').innerText = `31 December 2026 • ${guestObj.time || '19:00 WITA'}`;
-
-      const amountRow = document.getElementById('vAmountRow');
-      if (isComp) {
-        amountRow.style.display = 'none';
-      } else {
-        amountRow.style.display = 'table-row';
-        document.getElementById('vAmountLabel').innerText = 'Deposit / Down Payment';
-        document.getElementById('vAmountPaid').innerText = `Rp ${(guestObj.dp || 0).toLocaleString('id-ID')}`;
-      }
-
-      const notesRow = document.getElementById('vNotesRow');
-      if (guestObj.notes) {
-        notesRow.style.display = 'table-row';
-        document.getElementById('vNotesText').innerText = guestObj.notes;
-      } else {
-        notesRow.style.display = 'none';
-      }
-
-      document.getElementById('vIssuedBy').innerText = `${guestObj.created_by || 'Banquet Team'} (${guestObj.timestamp || '-'})`;
-      document.getElementById('voucherRecipientEmail').value = guestObj.email || '';
-
-      const statusEl = document.getElementById('emailDeliveryStatus');
-      statusEl.style.display = 'none';
-      statusEl.innerText = '';
-
-      document.getElementById('guestVoucherModal').classList.add('open');
-    }
-
-    function closeGuestVoucherModal() {
-      document.getElementById('guestVoucherModal').classList.remove('open');
-    }
-
-    function downloadGuestConfirmationPDF() {
-      if (!activeVoucherData) return;
-      const { tableId, guest } = activeVoucherData;
-      const { doc, filename } = createConfirmationLetterPDF(tableId, guest);
-      doc.save(filename);
-    }
-
-    async function sendVoucherEmailWithPDF() {
-      if (!activeVoucherData) return;
-      const toEmail = document.getElementById('voucherRecipientEmail').value.trim();
-      const statusEl = document.getElementById('emailDeliveryStatus');
-      const btnEl = document.getElementById('btnSendEmailPDF');
-
-      if (!toEmail || !toEmail.includes('@')) {
-        alert('Please enter a valid guest email address before sending.');
-        document.getElementById('voucherRecipientEmail').focus();
-        return;
-      }
-
-      const { tableId, guest } = activeVoucherData;
-      guest.email = toEmail;
-      const isComp = guest.guest_type === 'Compulsory In-House';
-      const { doc, filename } = createConfirmationLetterPDF(tableId, guest);
-
-      const dataUri = doc.output('datauristring');
-      const pdfBase64 = dataUri.split(',')[1];
-
-      btnEl.disabled = true;
-      btnEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sending...`;
-      statusEl.style.display = 'block';
-      statusEl.style.color = '#1e40af';
-      statusEl.innerText = `Sending Confirmation Letter PDF via FBM Email to ${toEmail}...`;
-
-      try {
-        await fetch(FBM_GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            token: FBM_SECRET_TOKEN,
-            toEmail: toEmail,
-            guestName: guest.name,
-            tableId: tableId,
-            bookingRef: guest.id || `CL-KQ2027-T${tableId}`,
-            guestType: isComp ? 'Compulsory In-House Guest' : 'Commercial / Walk-In Guest',
-            roomInfo: (isComp && guest.room_no) ? `Room ${guest.room_no} (${guest.room_type || '-'})` : '',
-            paxBreakdown: `${guest.adults} Adults, ${guest.children} Children (Total: ${guest.pax} Pax)`,
-            arrivalTime: guest.time || '19:00 WITA',
-            amountLabel: isComp ? '' : 'Deposit Paid',
-            amountFormatted: isComp ? '' : `Rp ${(guest.dp || 0).toLocaleString('id-ID')}`,
-            pdfBase64: pdfBase64,
-            pdfFilename: filename
-          })
-        });
-
-        statusEl.style.color = '#15803d';
-        statusEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Confirmation Letter PDF sent from FBM Email to <strong>${toEmail}</strong>!`;
-      } catch (err) {
-        statusEl.style.color = '#b91c1c';
-        statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${err.message}. Downloading PDF & opening email draft...`;
-        doc.save(filename);
-        const subject = encodeURIComponent(`Confirmation Letter (Table #${tableId}) — King & Queen of the Night 2027`);
-        const body = encodeURIComponent(
-`Dear ${guest.name},
-
-Warmest greetings from Platinum Hotel & Convention Hall Balikpapan.
-
-Please find attached your official Confirmation Letter for King & Queen of the Night 2027:
-- Confirmation No.: ${guest.id || 'CL-KQ2027'}
-- Assigned Table: Table #${tableId}
-- Party Size: ${guest.adults} Adults, ${guest.children} Children (Total: ${guest.pax} Pax)
-- Event Date & Arrival: 31 December 2026, ${guest.time || '19:00 WITA'}
-- Event Venue: Convention Hall - Platinum Hotel Balikpapan
-
-Kindly present the attached Confirmation Letter upon arrival at the Convention Hall Entrance. We look forward to welcoming you!
-
-Sincerely yours,
-Management
-Platinum Hotel & Convention Hall Balikpapan`
-        );
-        window.open(`mailto:${toEmail}?subject=${subject}&body=${body}`, '_blank');
-      } finally {
-        btnEl.disabled = false;
-        btnEl.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Send Email + PDF`;
-      }
-    }
-
-    function sendVoucherWhatsApp() {
-      if (!activeVoucherData) return;
-      const { tableId, guest } = activeVoucherData;
-      const isComp = guest.guest_type === 'Compulsory In-House';
-      const { doc, filename } = createConfirmationLetterPDF(tableId, guest);
-
-      doc.save(filename);
-
-      const roomLine = (isComp && guest.room_no) ? `\n• *Room:* ${guest.room_no} (${guest.room_type || '-'})` : '';
-      const depositLine = isComp ? '' : `\n• *Deposit Paid:* Rp ${(guest.dp || 0).toLocaleString('id-ID')}`;
-
-      const msg =
-`*CONFIRMATION LETTER*
-*PLATINUM HOTEL & CONVENTION HALL BALIKPAPAN*
-_King & Queen of the Night 2027 — New Year's Eve Gala_
-
-Dear *${guest.name}*,
-Warmest greetings from Platinum Hotel & Convention Hall Balikpapan. We are pleased to confirm your table registration as detailed below:
-
-• *Confirmation No.:* ${guest.id || 'CL-KQ2027'}
-• *Assigned Table:* Table #${tableId}${roomLine}
-• *Category:* ${isComp ? 'Compulsory In-House Guest' : 'Commercial / Walk-In Guest'}
-• *Party Size:* ${guest.adults} Adults, ${guest.children} Children (Total: ${guest.pax} Pax)
-• *Event Date & Arrival:* 31 December 2026, ${guest.time || '19:00 WITA'}
-• *Event Venue:* Convention Hall - Platinum Hotel Balikpapan${depositLine}
-
-Please find your official *Confirmation Letter (PDF Form)* attached to this message. Kindly present it to our Greeter Team upon arrival.
-
-Sincerely yours,
-*Management*
-Platinum Hotel & Convention Hall Balikpapan`;
-
-      let rawPhone = (guest.phone || '').replace(/[^0-9]/g, '');
-      if (rawPhone.startsWith('0')) rawPhone = '62' + rawPhone.slice(1);
-      const waUrl = rawPhone
-        ? `https://wa.me/${rawPhone}?text=${encodeURIComponent(msg)}`
-        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, '_blank');
-    }
-
-    // BANQUET PACKAGES MASTER (PERSISTENT CLOUD + LOCALSTORAGE)
-    function openMasterMenuModal() {
-      document.getElementById('masterMenuModal').classList.add('open');
-      renderMasterMenuList();
-    }
-    function closeMasterMenuModal() {
-      document.getElementById('masterMenuModal').classList.remove('open');
-    }
-
-    async function addMasterMenuItem() {
-      const nameInput = document.getElementById('menuItemName');
-      const catSelect = document.getElementById('menuItemCategory');
-      const priceInput = document.getElementById('menuItemPrice');
-      const btnEl = document.getElementById('btnAddMasterMenu');
-
-      const name = nameInput.value.trim();
-      const category = catSelect.value;
-      const rawPrice = priceInput.value.replace(/[^0-9]/g, '');
-
-      if (!name) {
-        alert('Please enter the Package / Menu Name.');
-        nameInput.focus();
-        return;
-      }
-      if (!rawPrice || parseInt(rawPrice, 10) <= 0) {
-        alert('Please enter a valid Price (IDR).');
-        priceInput.focus();
-        return;
-      }
-
-      masterMenu.push({
-        id: Date.now(),
-        name: name,
-        category: category,
-        price: parseInt(rawPrice, 10)
-      });
-
-      nameInput.value = '';
-      priceInput.value = '';
-      renderMasterMenuList();
-
-      btnEl.disabled = true;
-      await persistMasterMenuToCloud();
-      btnEl.disabled = false;
-    }
-
-    async function deleteMasterMenuItem(itemId) {
-      masterMenu = masterMenu.filter(m => String(m.id) !== String(itemId));
-      renderMasterMenuList();
-      await persistMasterMenuToCloud();
-    }
-
-    function renderMasterMenuList() {
-      const container = document.getElementById('masterMenuListContent');
-      if (!container) return;
-      if (masterMenu.length === 0) {
-        container.innerHTML = `<div style="text-align:center; color:#64748b; font-size:0.75rem; padding:12px;">No banquet packages added yet.</div>`;
-        return;
-      }
-      let html = '';
-      masterMenu.forEach(item => {
-        html += `<div style="background:#f8fafc; border:1px solid var(--border-color); border-radius:8px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <div>
-            <strong style="font-size:0.8rem; color:#0f172a;">${item.name}</strong><br>
-            <small style="color:var(--text-muted);">${item.category} • <strong style="color:#059669;">Rp ${Number(item.price).toLocaleString('id-ID')}</strong></small>
-          </div>
-          <button type="button" onclick="deleteMasterMenuItem('${item.id}')" style="background:#fee2e2; border:none; color:#b91c1c; width:28px; height:28px; border-radius:6px; cursor:pointer;" title="Delete Package">
-            <i class="fa-solid fa-trash"></i>
-          </button>
-        </div>`;
-      });
-      container.innerHTML = html;
-    }
-
-    function formatCurrencyInput(el) {
-      let val = el.value.replace(/[^0-9]/g, '');
-      el.value = val ? parseInt(val, 10).toLocaleString('id-ID') : '';
-    }
-
-    async function downloadLayoutJPG() {
-      const loader = document.getElementById('loaderOverlay');
-      loader.style.display = 'flex';
-      const mapEl = document.getElementById('mapFrame');
-      const savedWidth = mapEl.style.width;
-      mapEl.style.width = '100%';
-      try {
-        const canvas = await html2canvas(mapEl, { scale: 2, useCORS: true, backgroundColor: '#111' });
-        const link = document.createElement('a');
-        link.download = `Ballroom_Layout_${new Date().toISOString().slice(0, 10)}.jpg`;
-        link.href = canvas.toDataURL('image/jpeg', 0.92);
-        link.click();
-      } catch (err) {
-        alert('Failed to export layout image.');
-      } finally {
-        mapEl.style.width = savedWidth;
-        loader.style.display = 'none';
-      }
-    }
-
-    function exportReservationsCSV() {
-      let csv = 'Table Number,Table Status,Sharing,Guest Type,Guest Name,Email,Room Number,Room Type,WhatsApp/Phone,Adults,Children,Total Pax,Amount/DP (IDR),Arrival Time,Staff,Notes\n';
-      ALL_TABLE_IDS.forEach(k => {
-        if (!bookings[k]) return;
-        const guests = bookings[k].guests;
-        const totalPax = getTableTotalPax(k);
-        const statusColor = totalPax >= 10 ? 'Red (Full)' : 'Green (<10 Pax)';
-        const isShare = guests.length > 1 ? 'Yes' : 'No';
-
-        guests.forEach(g => {
-          const rmNo = (g.guest_type === 'Compulsory In-House' && g.room_no) ? g.room_no : '-';
-          const rmType = (g.guest_type === 'Compulsory In-House' && g.room_type) ? g.room_type : '-';
-          csv += `"${k}","${statusColor}","${isShare}","${g.guest_type}","${g.name}","${g.email || '-'}","${rmNo}","${rmType}","${g.phone || '-'}","${g.adults}","${g.children}","${g.pax}","${g.dp}","${g.time}","${g.created_by}","${(g.notes||'').replace(/"/g, '""')}"\n`;
-        });
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `Ballroom_Report_KQ2027_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-    }
-
-    function zoomMap(delta) {
-      mapWidthPercent = Math.max(100, Math.min(220, mapWidthPercent + (delta * 100)));
-      applyMapZoom();
-    }
-    function resetZoom() {
-      mapWidthPercent = 100;
-      applyMapZoom();
-    }
-    function applyMapZoom() {
-      const mapEl = document.getElementById('mapFrame');
-      mapEl.style.width = mapWidthPercent + '%';
-      mapEl.style.maxWidth = mapWidthPercent === 100 ? '1400px' : 'none';
-    }
-
-    function scrollToDirectory() { document.getElementById('directorySection').scrollIntoView({ behavior: 'smooth' }); }
-    function switchView(view, btn) {
-      document.querySelectorAll('.vhp-tab').forEach(t => t.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      if (view === 'all') window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  </script>
-</body>
-</html>
+      const
